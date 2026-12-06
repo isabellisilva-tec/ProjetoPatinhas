@@ -1752,3 +1752,97 @@ body[data-tema="escuro"] .notificacao strong,
 body[data-tema="escuro"] .notificacao b {
     color: #ffd3e8;
 }
+
+/* Navegação acessível em tablets e celulares: o menu reúne todas as páginas. */
+.botao-menu-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #f0dce6;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--rosa-escuro);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+.botao-menu-mobile:focus-visible,
+.item-menu:focus-visible { outline: 3px solid #9a6ad1; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+    .botao-menu-mobile { display: inline-flex; }
+    .layout-jogo { display: block; min-height: auto; }
+    .menu-lateral,
+    .menu-lateral:not(.menu-aberto) {
+        display: none;
+        position: static;
+        width: 100%;
+        max-height: min(65vh, 520px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: stretch;
+        flex-direction: column;
+        padding: 12px 16px 16px;
+        border-right: 0;
+        border-bottom: 1px solid #f1e2e9;
+        background: #fff;
+    }
+    .menu-lateral.menu-aberto { display: flex; }
+    .menu-lateral .perfil-mini,
+    .menu-lateral .menu-dica { display: none; }
+    .menu-lateral .menu-titulo { display: block; }
+    .menu-lateral .item-menu {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 12px;
+        white-space: normal;
+    }
+    .menu-lateral .item-menu.ativo { box-shadow: inset 3px 0 var(--rosa); }
+    .menu-lateral .item-menu > span:first-child { width: 23px; }
+    .menu-lateral .menu-novo { display: inline-flex; }
+    .conteudo-jogo { min-width: 0; }
+    .pagina { min-width: 0; }
+    .topo { gap: 10px; }
+    .topo-direita { min-width: 0; }
+    .grade-criaturas,
+    .cuidados-grid,
+    .loja-grid,
+    .mapa-grid,
+    .status-grid,
+    .estatisticas-grid,
+    .inventario-grid { min-width: 0; }
+    img, canvas { max-width: 100%; }
+}
+
+@media (max-width: 560px) {
+    .topo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 10px 12px;
+    }
+    .marca-topo { min-width: 0; }
+    .marca-topo b { font-size: 16px; }
+    .botao-menu-mobile { padding: 8px 10px; }
+    .topo-direita {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .topo-direita .nivel-chip,
+    .topo-direita .usuario-chip { display: none; }
+    .saldo { margin-right: auto; }
+    .conteudo-jogo { padding: 18px 12px; }
+    .menu-lateral,
+    .menu-lateral:not(.menu-aberto) { padding-right: 12px; padding-left: 12px; }
+    .rodape-jogo { overflow-wrap: anywhere; }
+}
+
+/* Remove o movimento contínuo da bandeira de chegada */
+.passeio-concluido .destino-exploracao {
+    animation: none;
+}

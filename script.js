@@ -214,11 +214,8 @@ function abrirPagina(nome) {
 
     atualizarTela();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    document.dispatchEvent(new CustomEvent("patinhas:pagina", { detail: { pagina: nome } }));
 }
-
-document.querySelectorAll(".item-menu").forEach(botao => {
-    botao.addEventListener("click", () => abrirPagina(botao.dataset.pagina));
-});
 
 document.querySelectorAll("[data-ir]").forEach(botao => {
     botao.addEventListener("click", () => abrirPagina(botao.dataset.ir));
@@ -401,7 +398,8 @@ function entrarNoJogo() {
 
     const paginaInicial = temCompanheiro ? "casa" : "criaturas";
     document.getElementById("pagina-" + paginaInicial).classList.add("ativa");
-    document.querySelector(`[data-pagina="${paginaInicial}"]`).classList.add("ativo");
+    document.querySelector(`[data-pagina="${paginaInicial}"]`)?.classList.add("ativo");
+    document.dispatchEvent(new CustomEvent("patinhas:pagina", { detail: { pagina: paginaInicial } }));
 
     inimigo = {};
     batalhaAtiva = false;
@@ -2166,12 +2164,18 @@ function concluirFaseBatalha(numero) {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
+function iniciarPatinhas() {
     mostrarTela("telaLogin");
     mostrarFormulario("login");
 
     desenharCenarioParado();
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarPatinhas, { once: true });
+} else {
+    iniciarPatinhas();
+}
 
 window.addEventListener("beforeunload", () => {
     salvarJogo();

@@ -1,4 +1,4 @@
-# ProjetoPatinhas 🐾
+# Projeto Patinhas 🐾
 
 ## 1. Integrantes da equipe e instruções de execução e uso
 
@@ -21,14 +21,26 @@ O jogo foi inspirado em Animal Jam, mas possui identidade visual, personagens e 
 
 - **HTML:** estrutura das páginas e dos elementos do jogo.
 - **CSS:** cores, estilos, organização e adaptação da interface a diferentes tamanhos de tela.
-- **JavaScript:** funcionalidades e interações do jogo.
+- **JavaScript:** funcionalidades, interações e lógica do jogo.
+- **React:** utilizado na construção e organização dos componentes da interface.
+- **ReactDOM:** responsável por renderizar a aplicação React na página.
+
+### Novidades da versão atualizada
+
+- Implementação do React na interface do projeto.
+- Adaptação do menu de navegação para dispositivos móveis.
+- Menu responsivo, facilitando a navegação em telas menores.
+- Melhor organização dos elementos e componentes da interface.
 
 ### Como executar
-1.Baixe ou clone o repositório do projeto.
-2.Extraia os arquivos, caso tenha baixado uma versão compactada.
-3.Abra a pasta do projeto no computador.
-4.Localize o arquivo index.html.
-5.Abra esse arquivo em um navegador para iniciar o jogo.
+
+1. Baixe ou clone o repositório do projeto.
+2. Extraia os arquivos, caso tenha baixado uma versão compactada.
+3. Abra a pasta do projeto no computador.
+4. Localize o arquivo `index.html`.
+5. Abra esse arquivo em um navegador para iniciar o jogo.
+
+**Observação:** a aplicação utiliza bibliotecas React carregadas por CDN. Portanto, é necessário ter conexão com a internet para carregar essas bibliotecas.
 
 ### Como utilizar
 
@@ -120,9 +132,11 @@ O jogo também permite favoritar animais, personalizar o nome e o tema do abrigo
 
 **Resultado esperado:** a recompensa não deve ser liberada enquanto os requisitos da missão não forem cumpridos.
 
-## 4. Versões intermediárias do desenvolvimento
+## 4. Versões do desenvolvimento
 
-A equipe não registrou versões intermediárias separadas durante esse processo. Por isso, o projeto é identificado como **Versão 1.0**, sem criar registros de etapas que não foram documentadas.
+**Versão 1.0:** versão inicial do projeto, desenvolvida com HTML, CSS e JavaScript.
+
+**Versão 2.0:** atualização do projeto com implementação do React na interface e adaptação do menu de navegação para dispositivos móveis, mantendo as funcionalidades principais do jogo.
 
 ## 5. Erro encontrado, causa e correção
 
@@ -137,5 +151,3 @@ A equipe não registrou versões intermediárias separadas durante esse processo
 ## 6. Utilização de inteligência artificial
 
 A inteligência artificial foi utilizada como apoio para esclarecer dúvidas e organizar as ideias.
-
----

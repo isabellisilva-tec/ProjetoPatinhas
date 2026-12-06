@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patinhas 🐾 | Cuide, evolua e aventure-se!</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+    <script src="react-app.js" defer></script>
 </head>
 <body>
 
@@ -103,6 +105,10 @@
                 <span><b id="nomeAbrigoTopo">Patinhas</b><small>Seu mundinho pet</small></span>
             </a>
 
+            <button id="abrirMenuMobile" class="botao-menu-mobile" type="button" aria-controls="menuNavegacao" aria-expanded="false" aria-label="Abrir menu de páginas">
+                <span aria-hidden="true">☰</span><span class="texto-menu-mobile">Páginas</span>
+            </button>
+
             <div class="topo-direita">
                 <div class="saldo"><span><svg class="coin-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><use href="#iconeMoeda"></use></svg></span><strong id="moedasTopo">100</strong></div>
                 <div class="nivel-chip">⭐ Nível <strong id="nivelTopo">1</strong></div>
@@ -112,7 +118,7 @@
         </header>
 
         <div class="layout-jogo">
-            <aside class="menu-lateral">
+            <aside id="menuNavegacao" class="menu-lateral" aria-label="Navegação principal">
                 <div class="perfil-mini">
                     <div id="petMenu" class="perfil-pet">🐶</div>
                     <strong id="nomePetMenu">Bob</strong>
